@@ -2,7 +2,7 @@ We aim to gradually migrate this project from JavaScript to TypeScript.
 
 ## Step by step
 
-1. Rename the js file to ts
+1. Rename the JavaScript file extension to `.ts`
 2. If you have `yarn compile --watch running`, you should see the built files created in the file tree. Do not commit them.
 3. Add the built filenames explicitly to the top-level `.gitignore` file. Any gitignored files will not be linted.
 4. If the file depends on JSON:API, import types from [jsonapi-typescript](https://github.com/mike-north/jsonapi-typescript), which is already installed as a dependency of the monorepo.
