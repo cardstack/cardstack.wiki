@@ -7,7 +7,7 @@ We aim to gradually migrate this project from JavaScript to TypeScript.
 3. Add the built filenames explicitly to the top-level `.gitignore` file. Any gitignored files will not be linted.
 4. If the file depends on JSON:API, import types from [jsonapi-typescript](https://github.com/mike-north/jsonapi-typescript)
 5. If you skip over any types that should be declared in later refactors, import the `todo-any` type from `plugin-utils` and use it instead of `any`. This way, we can easily search for places to update as we change more files into TypeScript. Save `any` for things that are fine to stay un-typed. See the example below.
-6. Use [CommonJS style](https://www.typescriptlang.org/docs/handbook/modules.html#export--and-import--require) for  exporting pre-existing modules until we have converted more of the project. See example below. If you are making a new module, use regular JavaScript modules.
+6. Use [CommonJS compatibility style](https://www.typescriptlang.org/docs/handbook/modules.html#export--and-import--require) for  exporting pre-existing modules until we have converted more of the project. See example below. If you are making a new module, use regular JavaScript modules.
 
 ### Using `todo-any`
 
