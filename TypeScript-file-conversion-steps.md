@@ -76,3 +76,7 @@ When exporting things out of your newly-converted TypeScriptFile, you may need t
    The point of this syntax is to allow Javascript consumers to keep saying `require('./your-module')` rather than `require('./your-module').default`. 
 
 When in doubt between 2 and 3, it's safe to always pick 3. We can always come back later once everything is TS and update them all to 2.
+
+## Test globals (chai, mocha, expect)
+
+We have a type definition for the global `expect` that we use in node-tests, but it doesn't yet include the extensions added by `prepare-node-tests.js`. Once those are needed, we should port `prepare-node-tests.js` itself to TS, and use *that* resulting type in `types/cardstack__test-support/index.d.ts`.
