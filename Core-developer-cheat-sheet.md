@@ -1,6 +1,7 @@
 ## Run the JavaScript linter without a cache
 
-If you skip the cache by omitting `--cache`, it takes forever,  but if you specify the path, it works great.
+Sometimes, the eslint cache breaks because our project is so big and it stops noticing problems when run locally.
+If you skip the cache by omitting `--cache`, it takes forever,  but if you specify the path to the specific files you changed, it works great.
 Running the linter through npm is necessary so you run the right version of eslint with all its dependencies.
 
 ```sh
