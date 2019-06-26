@@ -1,0 +1,43 @@
+## Run the JavaScript linter without a cache
+
+If you skip the cache by omitting `--cache`, it takes forever,  but if you specify the path, it works great.
+Running the linter through npm is necessary so you run the right version of eslint with all its dependencies.
+
+```sh
+"lint:js": "eslint ./path/to/package --ignore-path .gitignore --ext=js,ts",
+```
+
+## Kill all Docker containers with fire
+
+```sh
+docker kill $(docker ps -q)
+```
+
+## See postgres instances
+
+```
+ps -ef | grep postgres
+```
+
+## Run a specific mocha test
+
+```sh
+mocha ./packages/test-support/bin/run.js --timeout 20000 --grep "your test name or search"
+```
+
+## Force breaking the embroider cache
+
+```sh
+rm -rf $TMPDIR/embroider
+```
+
+## psql into a local hub database
+
+Note that the database has lots of whitespace padding within columns, so it is useful to use a client like [Postico](https://eggerapps.at/postico/) to view the data, or do `SELECT` for specific columns.
+Otherwise, the tables might appear empty.
+
+```sh
+yarn start-hub
+docker exec -it cardstack-pg psql -U postgres pgsearch_cardboard_development
+SELECT id from documents;
+```
