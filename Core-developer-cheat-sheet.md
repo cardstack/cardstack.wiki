@@ -10,6 +10,8 @@ Running the linter through npm is necessary so you run the right version of esli
 
 ## Kill all Docker containers with fire
 
+Prefer using `yarn stop-prereqs` when available. If that doesn't work:
+
 ```sh
 docker kill $(docker ps -q)
 ```
