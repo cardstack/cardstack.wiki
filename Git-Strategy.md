@@ -28,4 +28,4 @@ Try enabling diff3 format to see more information as you work through merges:
 git config --global merge.conflictstyle diff3
 ```
  
-Read more about it [here](git config --global merge.conflictstyle diff3)
+Read more about it [here](https://psung.blogspot.com/2011/02/reducing-merge-headaches-git-meets.html)
