@@ -49,7 +49,7 @@ SELECT id from documents;
 
 ## Destroy symlinks and reinstall all dependencies
 
-Since we use a mono-repo, yarn install sometimes misses updating dependencies when you switch branches. Anytime you get strange errors, 
+Since we use a mono-repo, yarn install sometimes misses updating dependencies when you switch branches. Anytime you get strange errors, stop your local servers and docker containers, then:
 
 ```
 lerna clean
