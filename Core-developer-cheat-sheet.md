@@ -16,6 +16,8 @@ Prefer using `yarn stop-prereqs` when available. If that doesn't work:
 docker kill $(docker ps -q)
 ```
 
+Restart them with `yarn start-prereqs`.
+
 ## See postgres instances
 
 ```
@@ -43,4 +45,13 @@ Otherwise, the tables might appear empty.
 yarn start-hub
 docker exec -it cardstack-pg psql -U postgres pgsearch_cardboard_development
 SELECT id from documents;
+```
+
+## Destroy symlinks and reinstall all dependencies
+
+Since we use a mono-repo, yarn install sometimes misses updating dependencies when you switch branches. Anytime you get strange errors, 
+
+```
+lerna clean
+yarn install
 ```
