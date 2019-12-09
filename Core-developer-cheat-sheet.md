@@ -55,3 +55,10 @@ Since we use a mono-repo, yarn install sometimes misses updating dependencies wh
 lerna clean
 yarn install
 ```
+
+If `lerna` doesn't help, you can run the following command to delete everything not committed to git (env files, vscode launch scripts, IDE configs, etc). Look up what the flags do before you use this!
+
+```
+# this is destructive to anything not committed
+git clean -dfX
+```
