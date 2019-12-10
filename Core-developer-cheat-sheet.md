@@ -49,7 +49,7 @@ SELECT id from documents;
 
 ## Destroy symlinks and reinstall all dependencies
 
-Since we use a mono-repo, yarn install sometimes misses updating dependencies when you switch branches. Anytime you get strange errors, stop your local servers and docker containers, then:
+Since we use a mono-repo, yarn install sometimes misses updating dependencies when you switch branches. Anytime you get strange errors, stop your local servers and docker containers, then, from the root of the project:
 
 ```
 lerna clean
@@ -61,4 +61,12 @@ If `lerna` doesn't help, you can run the following command to delete everything 
 ```
 # this is destructive to anything not committed
 git clean -dfX
+```
+
+## End a node process running on a particular port
+
+Useful if you try to close a zombie hub server.
+
+```
+kill $(lsof -t -i:3000)
 ```
