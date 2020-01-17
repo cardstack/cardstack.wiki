@@ -70,3 +70,17 @@ Useful if you try to close a zombie hub server.
 ```
 kill $(lsof -t -i:3000)
 ```
+
+## Run just a subset of Ember tests for the Builder
+
+```
+cd packages/cardhost
+ember test --filter "test-name"
+```
+
+## Restart builder prereqs and start the app, in one line
+
+```
+cd packages/cardhost
+yarn stop-prereqs && sleep 3 && yarn start-prereqs && sleep 3 && INDEX_INTERVAL=300 yarn start
+```
