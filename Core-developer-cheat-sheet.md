@@ -52,7 +52,7 @@ SELECT id from documents;
 Since we use a mono-repo, yarn install sometimes misses updating dependencies when you switch branches. Anytime you get strange errors, stop your local servers and docker containers, then, from the root of the project:
 
 ```
-lerna clean
+npx lerna clean
 yarn install
 ```
 
