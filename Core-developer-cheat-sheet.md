@@ -84,3 +84,18 @@ ember test --filter "test-name"
 cd packages/cardhost
 yarn stop-prereqs && sleep 3 && yarn start-prereqs && sleep 3 && INDEX_INTERVAL=300 yarn start
 ```
+
+## Manually reindex the hub
+
+Scale docker instances to 0 and then 1.
+
+1. `AWS_PROFILE=your-profile aws ecr --region us-east-1 get-login --no-include-email | bash`
+
+2. `socat "UNIX-LISTEN:/tmp/cardstack-remote-docker,reuseaddr,fork" EXEC:"ssh -T docker-control@sc.something.something" &`
+Where `something.something` is the swarm controller URL.
+
+3. `remote=unix:///tmp/cardstack-remote-docker`
+
+4. `docker -H $remote service scale hub_hub=0`
+
+5. `docker -H $remote service scale hub_hub=1`
