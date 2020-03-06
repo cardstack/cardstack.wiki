@@ -122,3 +122,18 @@ docker -H $remote service rm hub_hub
 ```
 
 Put the service back by forcing a redeploy (through Travis or GitHub Actions). The first deploy will always appear to fail with an exit code. However your app may still be successfully deployed.
+
+## Enter a running docker container to inspect its code and environmental vars
+
+Check the instance IDs. You may need to use `sudo` before this command if you get permission denied.
+
+```
+docker ps
+```
+
+Enter the container:
+```
+docker run -it <image id> /bin/bash
+```
+
+Note that this is a very bare-bones environment. For example, use `cat <filename>` to view files, as less and vim are not available.
