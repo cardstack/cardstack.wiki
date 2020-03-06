@@ -89,7 +89,7 @@ yarn stop-prereqs && sleep 3 && yarn start-prereqs && sleep 3 && INDEX_INTERVAL=
 
 1. `AWS_PROFILE=your-profile aws ecr --region us-east-1 get-login --no-include-email | bash`
 2. `socat "UNIX-LISTEN:/tmp/cardstack-remote-docker,reuseaddr,fork" EXEC:"ssh -T docker-control@sc.something.something" &`
-Where `something.something` is the swarm controller URL.
+Where `something.something` is the swarm controller URL, i.e. `builder.example.com`
 3. `remote=unix:///tmp/cardstack-remote-docker`
 4. `docker -H $remote service scale hub_hub=0` - This turns off the hub so that it doesn't react badly to what you are doing. This command causes downtime.
 5. Do any work you need to, like clearing pgboss, hotfixing, making changes to the git data source, etc.
