@@ -85,7 +85,7 @@ cd packages/cardhost
 yarn stop-prereqs && sleep 3 && yarn start-prereqs && sleep 3 && INDEX_INTERVAL=300 yarn start
 ```
 
-## Manually reindex the hub
+## Manually reindex the hub in deployment
 
 1. `AWS_PROFILE=your-profile aws ecr --region us-east-1 get-login --no-include-email | bash`
 2. `socat "UNIX-LISTEN:/tmp/cardstack-remote-docker,reuseaddr,fork" EXEC:"ssh -T docker-control@sc.something.something" &`
@@ -98,3 +98,26 @@ Where `something.something` is the swarm controller URL.
     - If you manually remove cards from the index, keep in mind that some cards like `base-card` also exist as a `content-type`, and you may need to remove that record too.
 5. `docker -H $remote service scale hub_hub=1` brings the hub back up
 6. `curl -x post https://<stackname>-hub.stack.cards/reindex` forces reindex from the data sources, if you need this to happen.
+
+## Debugging docker containers in deployment
+
+Here are some clues to follow if you see a “can’t find docker container” error.
+
+Set the `$remote`
+```bash
+AWS_PROFILE=your-profile aws ecr --region us-east-1 get-login --no-include-email | bash
+socat "UNIX-LISTEN:/tmp/cardstack-remote-docker,reuseaddr,fork" EXEC:"ssh -T docker-control@sc.something.something" &
+remote=unix:///tmp/cardstack-remote-docker
+``
+
+See all docker containers:
+```
+docker -h $remote ps --all
+```
+
+Kill a docker service and redeploy (this causes downtime):
+```
+docker -H $remote service rm hub_hub
+```
+
+Put the service back by forcing a redeploy (through Travis or GitHub Actions). The first deploy will always appear to fail with an exit code. However your app may still be successfully deployed.
