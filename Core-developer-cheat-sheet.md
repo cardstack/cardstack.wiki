@@ -93,6 +93,7 @@ Where `something.something` is the swarm controller URL, i.e. `builder.example.c
 3. `remote=unix:///tmp/cardstack-remote-docker`
 4. `docker -H $remote service scale hub_hub=0` - This turns off the hub so that it doesn't react badly to what you are doing. This command causes downtime.
 5. Do any work you need to, like clearing pgboss, hotfixing, making changes to the git data source, etc.
+    - If you want to connect to the db, make sure you have the entry for it in your `/etc/hosts` and are connected to your bastion host, if you have one (zerotier)
     - If you plan to force a reindex, make sure to clear the pgboss queue, in case it has a backlog of pending or stalled jobs. Start up postico, connect, pgboss_production, and under pgboss schema, there is a job table. "Update state failed" indicates a blocking job.
     - If you plan to make changes to a git data source, in the table pgsearch, meta, delete the “default” row. This holds the last commit sha that keeps track of where you left off in git indexing. When you delete this row, you are telling the indexer to run on everything again.
     - If you manually remove cards from the index, keep in mind that some cards like `base-card` also exist as a `content-type`, and you may need to remove that record too.
