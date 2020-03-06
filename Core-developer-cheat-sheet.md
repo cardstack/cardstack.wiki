@@ -103,12 +103,13 @@ Where `something.something` is the swarm controller URL.
 
 Here are some clues to follow if you see a “can’t find docker container” error.
 
-Set the `$remote`
+Set the `$remote`:
+
 ```bash
 AWS_PROFILE=your-profile aws ecr --region us-east-1 get-login --no-include-email | bash
 socat "UNIX-LISTEN:/tmp/cardstack-remote-docker,reuseaddr,fork" EXEC:"ssh -T docker-control@sc.something.something" &
 remote=unix:///tmp/cardstack-remote-docker
-``
+```
 
 See all docker containers:
 ```
